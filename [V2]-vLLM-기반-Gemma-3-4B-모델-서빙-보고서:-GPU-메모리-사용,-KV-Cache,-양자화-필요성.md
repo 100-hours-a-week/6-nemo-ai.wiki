@@ -15,7 +15,7 @@ Google의 **Gemma 3 4B** 모델은 강력한 성능을 제공하는 대신, **vL
 
 ## 2. 실제 시스템 사용 예 (`nvidia-smi`)
 
-![image.png](vLLM%20%E1%84%80%E1%85%B5%E1%84%87%E1%85%A1%E1%86%AB%20Gemma%203%204B%20%E1%84%86%E1%85%A9%E1%84%83%E1%85%A6%E1%86%AF%20%E1%84%89%E1%85%A5%E1%84%87%E1%85%B5%E1%86%BC%20%E1%84%87%E1%85%A9%E1%84%80%E1%85%A9%E1%84%89%E1%85%A5%20GPU%20%E1%84%86%E1%85%A6%E1%84%86%E1%85%A9%E1%84%85%2021a87f969ba080b78821c9b45d35024a/image.png)
+![smi](https://github.com/user-attachments/assets/94390357-b67c-4fc9-94bc-1ae268fa33c3)
 
 Gemma 3 4B 모델을 vLLM으로 로드했을 때의 GPU 메모리 점유율:
 
