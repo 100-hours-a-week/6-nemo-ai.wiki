@@ -1,6 +1,5 @@
 ## 1. LLM 로컬 모델 비교 분석
 Gemini API 기반 모델에서 로컬 추론으로 전환하기 위해 다음과 같은 Hugging Face 기반 모델들을 테스트하였다:
-- google/gemma-3-1b-it
 - google/gemma-3-4b-it
 - Qwen/Qwen2.5-3B-Instruct
 - kakaocorp/kanana-nano-2.1b-instruct
