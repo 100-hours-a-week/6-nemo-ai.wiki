@@ -25,10 +25,10 @@ API 연동성 | vLLM 연동 및 FastAPI 연계 용이성
 
 Model | 추론 시간 (1건) | GPU 메모리 사용 | 응답 품질 | 비고
 -- | -- | -- | -- | --
-**google/gemma-3-4b-it**  | 25~27초 | 약 13~14GB | 주제 일치 + 문법 안정성 우수 | 최종 선정, FastAPI 연동 완료
-Qwen/Qwen2.5-3B-Instruct | 28~33초 | 약 14~15GB | 표현력 좋으나 지시 일관성 낮음 | 다국어 강점, 속도 다소 느림
+**google/gemma-3-4b-it**  | 80~85초 | 약 13~14GB | 주제 일치 + 문법 안정성 우수 | 최종 선정, FastAPI 연동 완료
+Qwen/Qwen2.5-3B-Instruct | 24~28초 | 약 14~15GB | 표현력 좋으나 지시 일관성 낮음 | 다국어 강점, 속도 다소 느림
 kakaocorp/kanana-nano-2.1b-instruct | 18~22초 | 약 8~9GB | 다소 단순한 문장 구성 | 응답 구조 균일, 품질 보통 수준
-naver-hyperclovax/HyperCLOVAX-SEED-Instruct-1.5B | 20~22초 | 약 4.5~5.5GB | 품질 보통, 마무리 부정확 빈도 있음 | VRAM 효율적, 가벼운 과제에 적합
+naver-hyperclovax/HyperCLOVAX-SEED-Instruct-1.5B | 15~20초 | 약 7~8GB | 품질 보통, 마무리 부정확 빈도 있음 | VRAM 효율적, 가벼운 과제에 적합
 
 <br>
 
