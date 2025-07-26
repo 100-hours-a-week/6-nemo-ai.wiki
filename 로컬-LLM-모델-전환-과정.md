@@ -20,10 +20,10 @@
 항목 | 내용
 -- | --
 사용 모델 | google/gemma-3-4b-it (Hugging Face)
-서빙 방식 | 로컬 vLLM 서버 + FastAPI 연동
+서빙 방식 | vLLM 서버 + FastAPI 연동
 추론 요청 | FastAPI 서버 내부 HTTP 비동기 요청 (POST /v1/completions)
 응답 구조 | res.json()["choices"][0]["text"]
-응답 시간 | 평균 25~27초 (병렬화 후)
+응답 시간 | 평균 25~27초 
 장점 | 커스터마이징 자유, 비용 없음, 로컬 최적화 가능
 
 <br>
