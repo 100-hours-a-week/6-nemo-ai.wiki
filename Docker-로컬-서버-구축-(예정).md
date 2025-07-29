@@ -29,3 +29,41 @@
 │   ├── Dockerfile
 │   └── requirements.txt
 ```
+### 3.2 Dockerfile 구조 (두 모델 공통)
+```
+FROM python:3.10-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --upgrade pip && pip install -r requirements.txt
+COPY ./app /app
+EXPOSE 800x
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "800x"]
+```
+
+### 3.3 실행 방식
+```
+# 빌드
+docker build -t embedder .         # 또는 text-generator
+
+# 실행
+docker run -p 8002:8002 embedder   # 또는 8003:8003 text-generator
+```
+
+### 3.4 GCP GPU VM 배포 준비
+- `text-generator`는 CPU 환경에서는 실행 불가 → GCP L4 GPU 인스턴스 필요
+- NVIDIA Container Toolkit 설치 필요:
+
+## 4. 장점 및 한계 분석
+
+| 항목 | FastAPI + Docker 방식 |
+|------|------------------------|
+| **장점** | - 서버 간 완전 분리 (독립 배포 및 관리 가능)<br>- 개발자가 코드 레벨로 직접 제어 가능<br>- Swagger UI 자동 제공 (테스트 편리)<br>- GCP 배포에 용이 |
+| **단점** | - 대규모 요청 시 병렬 처리 한계 (스레딩/큐 필요)<br>- text-generator 모델 로딩 시 초기 지연 있음 |
+
+## 5. 결론 및 채택 여부
+
+- **이번 프로젝트에서는 FastAPI + Docker 방식 채택 유지**
+- 이유:
+    - 팀원 전원이 구조를 이해하고, 기능을 쉽게 확장·통합 가능
+    - GCP 배포 시 GPU VM 환경에 적합
+- 향후 성능 이슈 발생 시 TGI, vLLM, TorchServe로의 전환도 열어둘 것
